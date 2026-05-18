@@ -1,0 +1,62 @@
+{
+  "name": "effects",
+  "version": "0.1.0",
+  "description": "Algebraic effects for TypeScript, built on generators.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./advanced": {
+      "types": "./dist/advanced.d.ts",
+      "import": "./dist/advanced.js",
+      "default": "./dist/advanced.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:check": "tsc --noEmit",
+    "check": "tsc -p tsconfig.test.json && biome check .",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "lint:fix": "biome check --write .",
+    "test": "tsx tests/tests-internals.ts && tsx tests/tests-dsl.ts",
+    "prepublishOnly": "npm run check && npm run test && npm run build"
+  },
+  "keywords": [
+    "effects",
+    "algebraic-effects",
+    "generators",
+    "typescript",
+    "delimited-continuations"
+  ],
+  "author": "TODO: fill in before publish",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "TODO: fill in before publish (e.g. https://github.com/USER/REPO.git)"
+  },
+  "bugs": {
+    "url": "TODO: fill in before publish (e.g. https://github.com/USER/REPO/issues)"
+  },
+  "homepage": "TODO: fill in before publish (e.g. https://github.com/USER/REPO#readme)",
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false
+}
